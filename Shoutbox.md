@@ -1,5 +1,3 @@
-Shoutbox
-===
 We implemented all shoutbox functions recently, you may post messages to a shoutbox channel and update it on the fly. There is also an update function for getting the latest data about additional information such as the top 10 chatters and the total amount of messages stored.
 
 There are currently 2 static channels representing the global (generic) shoutbox channel and the English-only channel. Feel free to enhance them by yourself if they someday.
