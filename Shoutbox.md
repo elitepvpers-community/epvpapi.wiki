@@ -20,7 +20,7 @@ Each shoutbox channel got their own history. To retrieve the history, simply cal
 
   List<Shout> historyShouts = Shoutbox.Global.History(session);
   
-Please note that you will need **at least** a `PremiumUser` session to execute this function.
+Please note that you will need to have **at least** a `PremiumUser` session to execute this function.
 
 ### Updating the shoutbox
 You may want to get generic information about the shoutbox:
