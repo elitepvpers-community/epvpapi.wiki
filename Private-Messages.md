@@ -16,11 +16,6 @@ You may only send messages to users whom you got the name from. Since the profil
 ***
 
 ### Updating an existing Private Message
-Currently you can get 3 pieces of information through updating:
-* Content
-* Title
-* User who send the message (Sender)
-
 
     ...
     PrivateMessage msg = new PrivateMessage(124234552);
@@ -28,6 +23,11 @@ Currently you can get 3 pieces of information through updating:
     string content = msg.Content;
     string title = msg.Title;
     User sender = msg.Sender;
+
+Currently you can get 3 pieces of information through updating:
+* Content
+* Title
+* User who send the message (Sender)
 
 We are probably going to extend the retrieving of additional information if needed.
 
