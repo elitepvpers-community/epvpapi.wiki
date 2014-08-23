@@ -13,7 +13,7 @@ There are currently 2 static channels representing the global (generic) shoutbox
 
     Shoutbox.Global.Update(session);
     var kazaaShouts = Shoutbox.Global.Shouts.Where(shout => shout.User.Name == "Kazaaa");
-    // kazaaShouts holds all shouts send by the user Kazaaa
+    // kazaaShouts holds all shouts send by user Kazaaa
   
 ### Getting the channel history
 Each shoutbox channel got their own history. To retrieve the history, simply call the `Shoutbox.Channel.History` function. You may specify how many pages will be parsed and where to start, by default you will start from page 1 and parse 10 pages.
