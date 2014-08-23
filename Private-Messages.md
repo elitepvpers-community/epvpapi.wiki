@@ -21,6 +21,7 @@ Currently you can get 3 pieces of information through updating:
 * Title
 * User who send the message (Sender)
 
+
     ...
     PrivateMessage msg = new PrivateMessage(124234552);
     msg.Update(session);
