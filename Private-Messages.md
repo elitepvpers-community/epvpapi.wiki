@@ -5,8 +5,7 @@ The library currently does not support retrieving the captcha.
 
 ***
 
-Sending a Private Message
-===
+### Sending a Private Message
 
     ...
     PrivateMessage msg = new PrivateMessage(new User("Mostey"), "Hi!", "Title");
@@ -16,8 +15,7 @@ You may only send messages to users whom you got the name from. Since the profil
 
 ***
 
-Updating an existing Private Message
-===
+### Updating an existing Private Message
 Currently you can get 3 pieces of information through updating:
 * Content
 * Title
@@ -34,8 +32,7 @@ We are probably going to extend the retrieving of additional information if need
 
 ***
 
-Reporting an existing Private Message
-===
+### Reporting an existing Private Message
 Reporting private messages is possible and operates just as you'd report the message when clicking on the report button and entering the reason.
 
     ...
