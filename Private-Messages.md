@@ -40,6 +40,8 @@ Reporting private messages is possible and operates just as you'd report the mes
     PrivateMessage msg = new PrivateMessage(124234552);
     msg.Report(session, "He instulted me!");
 
+***
+
 ### Retrieving all available Private Messages
 Session users are able to retrieve their private messages by specifying the message folder where the messages are stored. By default, the Inbox folder (`PrivateMessage.Folder.Received`) is queried but can be manually changed using either one of the other default folders (`PrivateMessage.Folder.Sent`) or by creating your very own `PrivateMessage.Folder` object in case you've created any storage folders.
 
