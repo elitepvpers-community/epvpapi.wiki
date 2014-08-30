@@ -1,7 +1,10 @@
-You may directly send private messages using the `PrivateMessage` class if you fulfill all criterias. (Currently unknown)
+You may send private messages using the `PrivateMessage` class. There are some criterias in order to send messages without being prompted to enter a captcha.
+The criterias are:
+* More than 20 posts 
+* OR the Premium rank
+* OR the elite*gold Trader rank
 
-If you don't, you will get an exception of type `InsufficientAccessException` because elitepvpers requires you to enter a captcha. (ReCAPTCHA)
-The library currently does not support retrieving the captcha.
+In case you are not authorized to send messages (by not passing the criterias), you will get an exception of type `InsufficientAccessException`.
 
 ***
 
