@@ -8,7 +8,7 @@ In order to access your Blog, you can use the `User.Blog` property. Please note 
 
 ***
 
-Creating Blog entries and publishing them online
+Publishing Blog entries
 ---
 
     // Create your entry and provide the content being displayed
