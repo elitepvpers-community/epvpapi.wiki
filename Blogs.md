@@ -1,7 +1,7 @@
 You want to interact with your blog and create entries that will be published at a given date and time? The `Blog` and the `Blog.Entry` class are providing functions for using your own blog (that is bound to your user profile) and enable functions such as publishing entries.
 
 Accessing your Blog
-===
+---
 In order to access your Blog, you can use the `User.Blog` property. Please note that the ID of the blog is only needed for updating blogs from other users. If you wish to publish entries, all you need is a valid session. 
 
 **Note**: Blog IDs are always equal to the owning user's profile ID
@@ -9,7 +9,7 @@ In order to access your Blog, you can use the `User.Blog` property. Please note 
 ***
 
 Creating Blog entries and publishing them online
-===
+---
 
     // Create your entry and provide the content being displayed
     var myEntry = new Blog.Entry("Very cool content", "You can also set the title");
