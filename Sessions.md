@@ -11,14 +11,14 @@ Sometimes when posting data on elitepvpers sites, you will need to provide a val
 
 ***
 
-UserSession
+ProfileSession
 ===
-For binding a specific `User` to a `Session`, the `UserSession` class can be used. You'll need to provide the usertype as template parameter.
+For binding a specific `User` to a `Session`, the `ProfileSession` class can be used. You'll need to provide the usertype as template parameter.
 
 ### Creating the session and binding the user
 
     User mosti = new User("Mostey", 467410);
-    var session = new UserSession<User>(mosti, "mySecretMd5Hash"); // in case the md5 hash of the password is provided, the session will automatically try to login
+    var session = new ProfileSession<User>(mosti, "mySecretMd5Hash"); // in case the md5 hash of the password is provided, the session will automatically try to login
     // call session.Valid; for checking if the login was successful and if the session is valid for further usage
     // ...
     session.Destroy();
