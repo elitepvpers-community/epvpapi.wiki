@@ -4,25 +4,31 @@ There are currently 2 static channels representing the global (generic) shoutbox
 
 **Please note that using the shoutbox functions requires access to the shoutbox (by subscribing to the premium membership, for example)**
 
-### Sending messages to a shoutbox channel
+Sending messages to a shoutbox channel
+-
 
     Shoutbox.Global.Send(session, "Hi @Global channel");
     Shoutbox.EnglishOnly.Send(session, "Hi @English-only channel");
 
-### Updating channels and receiving the latest shouts
+Updating channels and receiving the latest shouts
+-
 
     Shoutbox.Global.Update(session);
     var kazaaShouts = Shoutbox.Global.Shouts.Where(shout => shout.User.Name == "Kazaaa");
     // kazaaShouts holds all shouts send by user Kazaaa
   
-### Getting the channel history
+Getting the channel history
+-
+
 Each shoutbox channel got their own history. To retrieve the history, simply call the `Shoutbox.Channel.History` function. You may specify how many pages will be parsed and where to start, by default you will start from page 1 and parse 10 pages.
 
   List<Shout> historyShouts = Shoutbox.Global.History(session);
   
 Please note that you will need to have **at least** a `PremiumUser` session to execute this function.
 
-### Updating the shoutbox
+Updating the shoutbox
+-
+
 You may want to get generic information about the shoutbox:
 
     var mostey = new PremiumUser("Mostey", 467410);
