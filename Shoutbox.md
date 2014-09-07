@@ -16,7 +16,7 @@ Getting the latest shouts of a channel
     var kazaaShouts = Shoutbox.Global.Shouts(session).Where(shout => shout.User.Name == "Kazaaa");
     // kazaaShouts holds all shouts send by user Kazaaa
   
-Getting the channel history
+Receiving the channel history
 -
 
 Each shoutbox channel got their own history. To retrieve the history, simply call the `Shoutbox.Channel.History` function. You may specify how many pages will be parsed and where to start, by default you will start from page 1 and parse 10 pages.
