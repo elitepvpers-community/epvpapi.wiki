@@ -10,11 +10,10 @@ Sending messages to a shoutbox channel
     Shoutbox.Global.Send(session, "Hi @Global channel");
     Shoutbox.EnglishOnly.Send(session, "Hi @English-only channel");
 
-Updating channels and receiving the latest shouts
+Getting the latest shouts of a channel
 -
 
-    Shoutbox.Global.Update(session);
-    var kazaaShouts = Shoutbox.Global.Shouts.Where(shout => shout.User.Name == "Kazaaa");
+    var kazaaShouts = Shoutbox.Global.Shouts(session).Where(shout => shout.User.Name == "Kazaaa");
     // kazaaShouts holds all shouts send by user Kazaaa
   
 Getting the channel history
