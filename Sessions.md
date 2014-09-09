@@ -14,9 +14,9 @@ For binding your user account to a `Session`, the `ProfileSession` class can be 
 ### Getting started with sessions
 You should be aware of how we implemented the `ProfileSession<TUser>` class since other classes and functions expect certain properties that are contained by the `ProfileSession<TUser>` class:
 
-Basically, we got a property named `ConnectedProfile` of type `ProfileSession<TUser>.Profile` which is used for modelling the currently logged-in user which is bound to the session. Meaning, the session contains cookies and other information (such as the security token) for this particular user. Most functions expect an `User` object when interacting with users. Since every connected profile got their associated user, you can get that object using the `Profile.User` property. 
+Basically, we got a property named `ConnectedProfile` of type `ProfileSession<TUser>.Profile` which is used for modelling the currently logged-in user that is bound to the session. Meaning, the session contains cookies and other information (such as the security token) for this particular user. Most functions expect an `User` object when interacting with users. Since every connected profile got their associated user, you can get that object using the `ProfileSession<TUser>.ConnectedProfile.User` property. We also provided a shortcut if you don't need the exclusive `Profile` functions that can be accessed through the property `ProfileSession<TUser>.User`.
 
-If you are looking for functions that require you to be the logged-in user, the `Profile` class is the first place to look for. Why? Because they wouldn't make any sense when used in a generic way, as it was implemented before.
+If you are looking for functions that require you to be the logged-in user, the `ProfileSession<TUser>.Profile` class is the first place to look for. Why? Because they wouldn't make any sense when used in a generic way, as it was implemented before.
 
 ***
 
