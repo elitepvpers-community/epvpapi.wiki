@@ -2,7 +2,7 @@ Thread Replies
 ---
 
 ### Introduction
-As mentioned earlier in [another wiki page](https://github.com/Mostey/epvpapi/wiki/Sections#retrieving-threads) you can query the available threads of a section. What you could get from this are the thread properties but not the replies.
+As presented earlier in [another wiki page](https://github.com/Mostey/epvpapi/wiki/Sections#retrieving-threads) you can query the available threads of a section and get some basic information about the them. You may now also update the replies to this thread using the function described below.
 
 ### Sample
 As of now, replies can be retrieved using the `SectionThread.Replies` function demonstrated below:
@@ -72,6 +72,8 @@ Updating is as easy as it get's:
         foreach(var tag in thread.Tags)
             Console.WriteLine("- {0}", tag);
     }
+
+If you want to learn more about querying threads directly from a `Section` for getting more information about threads, refer to [this wiki page](https://github.com/Mostey/epvpapi/wiki/Sections#retrieving-threads)
 
 ### Affected properties
 The following `SectionThread` properties are currently implemented to be updated on execution:
