@@ -19,6 +19,16 @@ The code above will iterate through all ranks of the user _Mostey_ and output so
 
 ***
 
+User lookup - Search users by name
+-
+For searching users by name, you may use the static `User.Search` function as follows:
+
+    var matchingUsers = User.Search(session, "Mostey");
+
+The above sample code will perform a search request and return all users that contain the letters `Mostey` in any way and store the unique user id into the returned objects.
+
+***
+
 Available features for logged-in users (Profiles)
 =
 Please note that this section is meant for users bound to the session that are usually accessed through the `ProfileSession<TUser>.ConnectedProfile`. They are not implemented in the `User` class since they wouldn't make sense there.
