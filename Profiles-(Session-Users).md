@@ -27,3 +27,34 @@ It is also possible to retrieve your private messages by specifying the message 
 For checking if there are any unread private messages, simply call the Linq `Where` extension method on the returned list and check for the `PrivateMessage.Unread` property:
 
     var unreadPrivateMessages = privateMessages.Where(message => message.Unread == true);
+
+***
+
+Get your listed, sold and bought Treasures
+-
+By using the `GetTreasures` function, retrieving the currently listed, sold and bought treasures associated to your user account is as easy as it gets:
+
+    var treasures = session.ConnectedProfile.GetTreasures(Treasure.Query.SoldListed);
+
+This will get you all treasures that your user account has listed or sold. You may also omit the query status in this case, since `Treasure.Query.SoldListed` is the default value for this parameter.
+
+Now you surely wanna get the treasures you've bought. Just replace the `Treasure.Query.SoldListed` constant with the `Treasure.Query.Bought` constant and you should be good to go.
+
+### Further usage
+The function is declared as follows:  
+`public List<Treasure> GetTreasures(Treasure.Query queryStatus = Treasure.Query.SoldListed, uint pageCount = 1, uint startIndex = 1)`
+
+* queryStatus is the treasure status to query. Possible values are `Treasure.Query.SoldListed` for all listed and sold treasures as well as `Treasure.Query.Bought` for all bought treasures
+* pageCount stands for the amount of pages to get treasures from. The higher this count, the more data will be generated and received
+* startIndex is the index of the first page to parse. By default, this value is set to 1 representing the first treasure page
+
+### Affected properties
+Please note that not all properties will be updated, it really depends on which status you query. The treasure content for instance, is never updated since it is simply not given in the requested page. To update all properties, you should call the `Treasure.Update` function.
+
+The following `Treasure` properties are affected:
+* ID
+* Title
+* Cost
+* Buyer (if `Treasure.Query.SoldListed` was passed)
+* Seller (if `Treasure.Query.Bought` was passed)
+* Available
