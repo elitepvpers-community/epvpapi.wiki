@@ -4,16 +4,17 @@ For retrieving your elite*gold transactions, the user-defined `SecretWord` is re
 
 If the secret word has been rejected by the system, an `InvalidAuthenticationException` will be thrown.
 
-### Retrieving different transaction data
-You can choose whether to get all of your transactions, only received transactions or only sent transactions.
-No matter what function you choose, the basic usage will always be the same:
+### Retrieving recorded transactions
+The library is capable of retrieving the recorded transactions for a given profile using the official TBM API. You are required to set your secret word in order to authenticate. Besides that, you can parse the recorded transactions of other users (= profiles) if you know their secret word.
+
+You can choose whether to get all of your transactions, only received transactions or only sent transactions by providing the correct `Transaction.Query` flags.
 
     session.User.TBMProfile.SecretWord.Value = "mysecretword";
-    foreach(var transaction in session.User.TBMProfile.Transactions(session))
+    foreach(var transaction in session.User.TBMProfile.GetTransactions(session, Transaction.Query.Received))
         Console.WriteLine(transaction.EliteGold);
 
-This sample code will retrieve all transactions and print the amount of elite*gold involved to the screen. 
-For only retrieving the received and sent transactions, use either the `TBMProfile.ReceivedTransactions` or `TBMProfile.SentTransactions` function.
+This sample code will retrieve only the received transactions and print the amount of elite*gold involved to the screen. 
+For retrieving only the sent transactions, use the `Transaction.Query.Sent` flags. If you want to retrieve all transactions, xor both flags: `Transaction.Query.Received | Transaction.Query.Sent`.
 
 ***
 
@@ -54,6 +55,5 @@ The following `Treasure` properties are currently implemented to be updated on e
 * Cost
 * CreationDate
 * PurchaseDate (if available)
-
 
 
