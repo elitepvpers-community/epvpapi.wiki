@@ -1,4 +1,4 @@
-Please note that this section is meant for the user that is bound to the session (the logged-in authenticated user). Functions covered in this article are usually accessed through the `ProfileSession<TUser>.ConnectedProfile` property. If you wish to access the corresponding `User` object, use the `ProfileSession<TUser>.User` property which is a simple link to the `ProfileSession<TUser>.ConnectedProfile.User` property.
+Please note that this section is meant for the user that is bound to the session (the logged-in authenticated user). Functions covered in this article are usually accessed through the `Session<TUser>.ConnectedProfile` property. If you wish to access the corresponding `User` object, use the `ProfileSession<TUser>.User` property which is a simple quick access reference to the `Session<TUser>.ConnectedProfile.User` property.
 
 Avatars and User Pictures
 -
@@ -6,7 +6,7 @@ You may update your avatar using the `Profile.SetAvatar` function as follows:
 
     session.ConnectedProfile.SetAvatar(Image.FromWeb(new Uri("http://i.epvpimg.com/mdDHb.jpg")));
 
-The code downloads the `Image` that is located at the specified `Uri` and uploads it as your avatar on elitepvpers.
+This code downloads the image that is located at the specified `Uri` and uploads it as your avatar on elitepvpers.
 
 And if you want to use an image located somewhere in the local filesystem, you'd want to go with this one:
 
@@ -20,9 +20,9 @@ Some people tend to remove their avatars instead of changing them to a new image
 
 Retrieving Private Messages
 -
-It is also possible to retrieve your private messages by specifying the message folder where the messages are stored. By default, the Inbox folder (`PrivateMessage.Folder.Received`) is queried but can be manually changed using either one of the other default folders (`PrivateMessage.Folder.Sent`) or by creating your very own `PrivateMessage.Folder` object in case you've created any storage folders.
+It is also possible to retrieve your private messages by specifying the message folder where the messages are stored. By default, the Inbox folder (`PrivateMessage.Folder.Received`) is queried but can be manually changed using either the other default folder (`PrivateMessage.Folder.Sent`) or by creating your very own `PrivateMessage.Folder` object in case you want to reference any storage folders created by yourself.
 
-    List<PrivateMessage> privateMessages = session.ConnectedProfile.GetPrivateMessages(PrivateMessage.Folder.Sent); 
+    var privateMessages = session.ConnectedProfile.GetPrivateMessages(PrivateMessage.Folder.Sent); 
 
 For checking if there are any unread private messages, simply call the Linq `Where` extension method on the returned list and check for the `PrivateMessage.Unread` property:
 
@@ -38,7 +38,7 @@ By using the `GetTreasures` function, retrieving the currently listed, sold and 
 
 This will get you all treasures that your user account has listed or sold. You may also omit the query status in this case, since `Treasure.Query.SoldListed` is the default value for this parameter.
 
-Now you surely wanna get the treasures you've bought. Just replace the `Treasure.Query.SoldListed` constant with the `Treasure.Query.Bought` constant and you should be good to go.
+And if you just want the treasures you've bought, replace the `Treasure.Query.SoldListed` constant with the `Treasure.Query.Bought` constant and you should be good to go.
 
 ### Further usage
 The function is declared as follows:  
@@ -52,9 +52,9 @@ The function is declared as follows:
 Please note that not all properties will be updated, it really depends on which status you query. The treasure content for instance, is never updated since it is simply not given in the requested page. To update all properties, you should call the `Treasure.Update` function.
 
 The following `Treasure` properties are affected:
-* ID
-* Title
-* Cost
-* Buyer (if `Treasure.Query.SoldListed` was passed)
-* Seller (if `Treasure.Query.Bought` was passed)
-* Available
+* ID as `uint`
+* Title as `string`
+* Cost as `uint`
+* Buyer as `User` (if `Treasure.Query.SoldListed` was passed) 
+* Seller as `User` (if `Treasure.Query.Bought` was passed)
+* Available as `bool`
