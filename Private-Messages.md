@@ -25,14 +25,14 @@ Updating an existing Private Message
     ...
     PrivateMessage msg = new PrivateMessage(124234552);
     msg.Update(session);
-    string content = msg.Content;
-    string title = msg.Title;
-    User sender = msg.Sender;
+    var content = msg.Content;
+    var title = msg.Title;
+    var sender = msg.Sender;
 
 Currently you can get 3 pieces of information through updating:
-* Content
-* Title
-* User who send the message (Sender)
+* Content as `Content`
+* Title as `string`
+* User who send the message (Sender) as `User`
 
 We are probably going to extend the retrieving of additional information if needed.
 
