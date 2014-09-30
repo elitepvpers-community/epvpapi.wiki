@@ -26,3 +26,12 @@ For searching users by name, you may use the static `User.Search` function as fo
     var matchingUsers = User.Search(session, "Mostey");
 
 The above sample code will perform a search request and return all users that contain the letters `Mostey` in any way and store the unique user id into the returned objects.
+
+In case you need a single user that matches the exact name, use the `User.ByName` function instead:
+
+    var user = new User();
+    bool success = User.ByName(session, "Mostey", out user);
+    // if success is true, the function succeeded and
+    // the user variable will contain the user that matched the specified name
+
+Please note that this function will only update the `User.ID` property. You may want to call `User.Update` in order to receive more information.
