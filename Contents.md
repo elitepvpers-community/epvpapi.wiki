@@ -5,14 +5,14 @@ Every `Message` may contain content elements (implemented as `Content.Element`) 
 A `Content` object's formatting functionality can be used anywhere in elitepvpers where submitted text is interpreted using BB code tags. If it's not, you are able to use the class anyway passing in a string into the `Content` constructor or adding `Content.Element.PlainText` objects manually though.
 
 
-Implemented element types
+Available element types
 -
 ### Base class
 Every content element is derived from type `Content.Element` and therefore inherits 3 properties:
 * Tag as `string` - The tag that is used for triggering interpretation. `B` for bold text, for example.
 * Value as `string` - The text that is between the opening and ending tag.
 * Childs as `List<Content.Element>` - Elements wrapped by this element
-* Plain as `string` - Plain string representation containing tags, the elements value and the child elements plain representation that is used in requests to transmit the content with the specified formatting
+* Plain as `string` - Plain string representation containing the opening and ending tag, the elements value and the child elements plain representation that is used in requests to transmit the content with the specified formatting
 
 ### Derived classes
 * `Content.Element.PlainText` - Default plain text element
@@ -71,6 +71,43 @@ Adding elements to `Content` objects is by far more readable than creating new `
     content.Elements.Add(spoiler);
 
 The code does nearly the same as the sample in the previous paragraph. This time we haven't used the list initializers. Instead, we created the objects manually and added them to the `Content.Elements` list.
+
+Filtering
+-
+You can of course also filter the `Content.Elements` list for different content element types. We already implemented some pre-defined properties that filter the list for their types:
+
+* `Content.PlainTexts` 
+* `Content.Spoilers`
+* `Content.Quotes`
+* `Content.Images`
+* `Content.Links`
+* `Content.BoldText`
+* `Content.ItalicText`
+* `Content.UnderlinedText`
+* `Content.StruckThroughText`
+
+These properties are returning all corresponding elements (including child elements) that have been found.
+
+Implementening own elements
+-
+As mentioned before, all elements derive from the `Content.Element` base class. Say, elitepvpers got a super new formatting element that is triggered as follows:
+
+    [foo]super cool[/foo]
+
+To be able to use this in the library, we would implement this as follows:
+
+    public class Foo : Element
+    {
+        public Foo() :
+            this("")
+        { }
+
+        public Foo(string value) :
+            base("foo", value) // foo being the tag name
+        { }
+    }
+
+Note that the default constructor needs to be provided in order to `Content.Filter<T>()` the `Content.Elements` list by your own element. 
 
 
 I don't need all this formatting stuff, how can I write messages?
