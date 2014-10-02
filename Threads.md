@@ -2,7 +2,7 @@ Thread Replies
 ---
 
 ### Introduction
-As presented earlier in [another wiki page](https://github.com/Mostey/epvpapi/wiki/Sections#retrieving-threads) you can query the available threads of a section and get some basic information about the them. You may now also update the replies to this thread using the function described below.
+As presented earlier in [another wiki page](https://github.com/Mostey/epvpapi/wiki/Sections#retrieving-threads) you can query the available threads of a section and get some basic information about them. You may also update the replies to this thread using the functions described and illustrated in the samples below.
 
 ### Sample
 As of now, replies can be retrieved using the `SectionThread.Replies` function demonstrated below:
