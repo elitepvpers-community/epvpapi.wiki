@@ -29,9 +29,6 @@ The above sample code will perform a search request and return all users that co
 
 In case you need a single user that matches the exact name, use the `User.ByName` function instead:
 
-    var user = new User();
-    bool success = User.ByName(session, "Mostey", out user);
-    // if success is true, the function succeeded and
-    // the user variable will contain the user that matched the specified name
+    var match = User.ByName(session, "Mostey"); // the match variable will contain the user that matched the specified name
 
-Please note that this function will only update the `User.ID` property. You may want to call `User.Update` in order to receive more information.
+Please note that this function will only update the `User.ID` property. You wanna call `User.Update` in order to receive more information.
