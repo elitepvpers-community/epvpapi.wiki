@@ -1,4 +1,4 @@
-Please note that this section is meant for the user that is bound to the session (the logged-in authenticated user). Functions covered in this article are usually accessed through the `Session<TUser>.ConnectedProfile` property. If you wish to access the corresponding `User` object, use the `ProfileSession<TUser>.User` property which is a simple quick access reference to the `Session<TUser>.ConnectedProfile.User` property.
+Please note that this section is meant for the user that is bound to the session (the logged-in authenticated user). Functions covered in this article are usually accessed through the `AuthenticatedSession<TUser>.ConnectedProfile` property. If you wish to access the corresponding `User` object, use the `AuthenticatedSession<TUser>.User` property which is a simple quick access reference to the `AuthenticatedSession<TUser>.ConnectedProfile.User` property.
 
 Avatars and User Pictures
 -
