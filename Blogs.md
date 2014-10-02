@@ -1,4 +1,4 @@
-You want to interact with your blog and create entries that will be published at a given date and time? The `Blog` and the `Blog.Entry` class are providing functions for using your own blog (that is bound to your user profile) and enable functions such as publishing entries.
+You want to interact with your blog and create entries that will be published at a given date and time? The `Blog` and the `BlogEntry` class are providing functions for using your own blog (that is bound to your user profile) and enable functions such as publishing entries.
 
 Accessing your Blog
 ---
@@ -12,13 +12,13 @@ Publishing Blog entries
 ---
 
     // Create your entry and provide the content being displayed
-    var myEntry = new Blog.Entry("Very cool content", "You can also set the title");
+    var myEntry = new BlogEntry("Very cool content", "You can also set the title");
     // Publish the entry on the 2nd of September this year at 21:30 
     myEntry.Publish(session, 
                     new DateTime(2014, 09, 02, 21, 30, 0), 
-                    Blog.Entry.Settings.Private | Blog.Entry.Settings.AllowComments | Blog.Entry.Settings.ParseURL);
+                    BlogEntry.Settings.Private | BlogEntry.Settings.AllowComments | BlogEntry.Settings.ParseURL);
 
-In this particular example, flags (`Blog.Entry.Settings`) are set to allow comments by other users and parse URLs that appear in your content by default. Additionally, the `Private` flag is set to hide this entry for **normal** users that do not belong to the staff.
+In this particular example, flags (`BlogEntry.Settings`) are set to allow comments by other users and parse URLs that appear in your content by default. Additionally, the `Private` flag is set to hide this entry for **normal** users that do not belong to the staff.
 
 You want to publish the entry now and need a quick and fast function overload?
 
