@@ -8,7 +8,7 @@ In case you are not authorized to send messages (by not passing the criterias), 
 
 ***
 
-Sending a Private Message
+Sending Private Messages
 -
 
     ...
@@ -35,6 +35,18 @@ Currently you can get 3 pieces of information through updating:
 * User who send the message (Sender) as `User`
 
 We are probably going to extend the retrieving of additional information if needed.
+
+***
+
+Retrieving Private Messages from storage folders
+-
+It is also possible to retrieve your private messages by specifying the storage folder where the messages are stored. By default, the Inbox folder (`PrivateMessageFolder.Inbox`) is queried but can be manually changed using either the other default folder (`PrivateMessageFolder.Outbox`) or by creating your very own `PrivateMessageFolder` object in case you want to reference any storage folders created by yourself.
+
+    var privateMessages = PrivateMessageFolder.Inbox.GetMessages(session); 
+
+For checking if there are any unread private messages, simply call the Linq `Where` extension method on the returned list and check for the `PrivateMessage.Unread` property:
+
+    var unreadPrivateMessages = privateMessages.Where(message => message.Unread == true);
 
 ***
 
