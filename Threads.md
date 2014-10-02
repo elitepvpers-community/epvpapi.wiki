@@ -27,20 +27,20 @@ The function is declared as follows:
 
 ### Affected properties
 The following `SectionPost` properties are currently implemented to be updated on execution:
-* ID
-* Date
-* Title
-* Content
-* Sender.ID
-* Sender.Name
-* Sender.Title
-* Sender.Ranks
-* Sender.EliteGold
-* Sender.TBMProfile.Ratings
-* Sender.TBMProfile.Mediations (if the sender enabled his middleman setting)
-* Sender.JoinDate
-* Sender.Posts
-* Sender.ReceivedThanks
+* ID as `uint`
+* Date as `DateTime`
+* Title as `string`
+* Content as `Content`
+* Sender.ID as `uint`
+* Sender.Name as `string`
+* Sender.Title as `string`
+* Sender.Ranks as `List<User.Rank>`
+* Sender.EliteGold as `uint`
+* Sender.TBMProfile.Ratings as `TBM.Ratings`
+* Sender.TBMProfile.Mediations as `TBM.Mediations` (if the sender enabled his middleman setting)
+* Sender.JoinDate as `DateTime`
+* Sender.Posts as `uint`
+* Sender.ReceivedThanks as `uint`
 
 ### Remarks
 Besides the actual replies, this code also updates the mentioned properties of the `SectionThread.InitialPost` object which is referring to the post that originally started the `SectionThread`.
@@ -77,10 +77,10 @@ If you want to learn more about querying threads directly from a `Section` for g
 
 ### Affected properties
 The following `SectionThread` properties are currently implemented to be updated on execution:
-* Closed
-* Rating
-* PageCount
-* Tags
+* Closed as `bool`
+* Rating as `double`
+* PageCount as `uint`
+* Tags as `List<string>`
 
 
 ### Remarks
