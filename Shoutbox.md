@@ -1,4 +1,4 @@
-The static `Shoutbox` class contains functions and properties for interacting with the shoutbox and their channels. You may post messages to shoutbox channels, update it on the fly, get the latest data about additional information such as the top 10 chatters and the total amount of messages stored and you can also retrieve the history archive.
+The static `Shoutbox` class contains functions and properties for interacting with the shoutbox and its channels. You may post messages to shoutbox channels, update it on the fly, get the latest data about additional information such as the top 10 chatters and the total amount of messages stored and you can also retrieve the history archive.
 
 There are currently 2 static properties representing both channels:
 * Global (generic) shoutbox channel: `Shoutbox.General`
