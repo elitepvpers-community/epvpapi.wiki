@@ -10,7 +10,6 @@ Available element types
 ### Base class
 Every content element is derived from type `Content.Element` and therefore inherits 3 properties:
 * Tag as `string` - The tag that is used for triggering interpretation. `B` for bold text, for example.
-* Value as `string` - The text that is between the opening and ending tag.
 * Childs as `List<Content.Element>` - Elements wrapped by this element
 * Plain as `string` - Plain string representation containing the opening and ending tag, the elements value and the child elements plain representation that is used in requests to transmit the content with the specified formatting
 
@@ -26,11 +25,11 @@ Every content element is derived from type `Content.Element` and therefore inher
 * `Content.Element.JustifiedText`
 * `Content.Element.IndentedText`
 * `Content.Element.Spoiler` - Expander that hides text on page refresh. May have an optional title set (`Title` property)
-* `Content.Element.Image` - Embedded image, `Value` contains the url to the image.
-* `Content.Element.Link` - Reference to another url, `Value` contains the other url.
-* `Content.Element.Code` - Formatted container for code hightling
+* `Content.Element.Image` - Embedded image, `Url` contains the url to the image.
+* `Content.Element.Link` - Reference to another url, `Url` contains the other url.
+* `Content.Element.Code` - Formatted container for code hightling (use the `Content` property to access the actual code)
 * `Content.Element.Quote` - The quote author can be set and retrieved using the `Author` property of type `User`
-
+* `Content.Element.FontSize` - The container for formatting content to be displayed in another font size
 
 Element wrapping
 -
@@ -38,10 +37,11 @@ A content element can have multiple content elements as child elements. Multiple
 
     `[spoiler] Plain[B]Bold[/B] Text [/spoiler]`
 
-whereas the phrase _Plain_ is printed without any formatting and the _Bold_ phrase is printed as bold text. The `Content.Element.Spoiler` variable would now have exactly **2** child elements:
+whereas the phrase _Plain_ is printed without any formatting and the _Bold_ phrase is printed as bold text. The `Content.Element.Spoiler` variable would now have exactly **3** child elements:
 
 * `Content.Element.PlainText` matching _Plain_
 * `Content.Element.BoldText` matching _Bold_
+* `Content.Element.PlainText` matching _Text_
 
 that can be accessed using the `Content.Element.Spoiler.Childs` property.
 
@@ -81,10 +81,17 @@ You can of course also filter the `Content.Elements` list for different content 
 * `Content.Quotes`
 * `Content.Images`
 * `Content.Links`
-* `Content.BoldText`
-* `Content.ItalicText`
-* `Content.UnderlinedText`
-* `Content.StruckThroughText`
+* `Content.BoldTexts`
+* `Content.ItalicTexts`
+* `Content.UnderlinedTexts`
+* `Content.StruckThroughTexts`
+* `Content.IndentedTexts`
+* `Content.CenteredTexts`
+* `Content.LeftAlignedTexts`
+* `Content.RightAlignedTexts`
+* `Content.JustifiedTexts`
+* `Content.FontSizes`
+* `Content.Codes`
 
 These properties are returning all corresponding elements (including child elements) that have been found.
 
@@ -99,11 +106,7 @@ To be able to use this in the library, we would implement this as follows:
     public class Foo : Element
     {
         public Foo() :
-            this("")
-        { }
-
-        public Foo(string value) :
-            base("foo", value) // foo being the tag name
+            base("foo") // foo being the tag name
         { }
     }
 
