@@ -1,6 +1,6 @@
 Please note that this section is meant for the user that is bound to the session (the logged-in authenticated user). Functions covered in this article are usually accessed through the `AuthenticatedSession<TUser>.ConnectedProfile` property. If you wish to access the corresponding `User` object, use the `AuthenticatedSession<TUser>.User` property which is a simple quick access reference to the `AuthenticatedSession<TUser>.ConnectedProfile.User` property.
 
-Avatars and User Pictures
+Avatars and Signatures
 -
 You may update your avatar using the `Profile.SetAvatar` function as follows:
 
@@ -16,8 +16,13 @@ Some people tend to remove their avatars instead of changing them to a new image
 
     session.ConnectedProfile.RemoveAvatar();
 
-***
+In case you want to update your signature, you can easily specify the new signature `Content` by passing it to the `SetSignature` function:
 
+    session.ConnectedProfile.SetSignature(new Content("Test"));
+
+See the [`Content` wiki page](https://github.com/Mostey/epvpapi/wiki/Contents) for further information on how to style your signature with the content framework using certain BB style codes.
+
+***
 
 Get your listed, sold and bought Treasures
 -
