@@ -1,6 +1,6 @@
 If you plan to upgrade to a newer version of the library, you can quickly review the **changes you may need to be aware of when upgrading**. Please see the [Release](https://github.com/Mostey/epvpapi/releases) page for complete  changelogs.
 
-# Version 1.1.1 (not yet released)
+# Version 1.1.1
 This version will mainly focus on bugfixes and refactoring
 
 * The ID property of most/all classes was changed to be of type `int` instead of `uint`
