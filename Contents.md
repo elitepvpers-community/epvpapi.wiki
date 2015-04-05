@@ -2,7 +2,11 @@ Introduction
 -
 Every `Message` may contain content elements (implemented as `Content.Element`) that can be used for formatting plain text. For example, the spoiler BB code tag `[spoiler]` is used for embedding text into a expander object to hide it from a page refresh. 
 
-A `Content` object's formatting functionality can be used anywhere in elitepvpers where submitted text is interpreted using BB code tags. If it's not, you are able to use the class anyway passing in a string into the `Content` constructor or adding `Content.Element.PlainText` objects manually though.
+A `Content` object's formatting functionality can be used anywhere in elitepvpers where submitted text is interpreted using BB code tags. If it's not, you are able to use the class anyway by passing in a string into the `Content` constructor or adding `Content.Element.PlainText` objects manually though.
+
+If you want to get the plain representation of all elements, call `Content.ToString()` or loop through all elements (`Content.Elements`) and call the `Element.Plain` property.
+
+In case you need the source representation (i.e. `[URL="http://www.google.de"]Google Link[/URL]`), loop through all elements and call the `Element.Source` property.
 
 
 Available element types
