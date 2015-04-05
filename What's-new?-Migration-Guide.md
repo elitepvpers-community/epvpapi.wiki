@@ -1,5 +1,12 @@
 If you plan to upgrade to a newer version of the library, you can quickly review the **changes you may need to be aware of when upgrading**. Please see the [Release](https://github.com/Mostey/epvpapi/releases) page for complete  changelogs.
 
+# Version 1.2
+
+* `Content.Element.Plain` now returns the plain representation instead of the actual source (tags + values).
+If you need the source representation, use the `Content.Element.Source` property.
+
+***
+
 # Version 1.1.1
 This version will mainly focus on bugfixes and refactoring
 
