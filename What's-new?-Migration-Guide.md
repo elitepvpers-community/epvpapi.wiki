@@ -4,6 +4,8 @@ If you plan to upgrade to a newer version of the library, you can quickly review
 
 * `Content.Element.Plain` now returns the plain representation instead of the actual source (tags + values).
 If you need the source representation, use the `Content.Element.Source` property.
+* Renamed `Section.UrlName` -> `Section.Shortname`
+* Moved `Section.Announcement` to `Announcement`
 
 ***
 
